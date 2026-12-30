@@ -1,0 +1,3 @@
+account,name,symbol,currency,quantity,price,cost_basis,quote_date,asset_class,strategy,region,issuer,provider,include_allocation,is_snapshot
+示例账户（请修改）,示例标普500ETF,VOO,USD,0,1,,2026-11-01,equity,index,US,,yahoo,true,false
+示例账户（请修改）,示例场外基金（请核对代码）,110011,CNY,0,1,,2026-11-01,equity,active,CN,,fund_nav,true,false

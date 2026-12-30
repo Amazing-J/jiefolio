@@ -1,0 +1,358 @@
+/* Portfolio penetration, issuer overlap, correlations, and earnings thesis review. */
+.research-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.research-metrics > div {
+  border-left: 3px solid var(--accent, #1d4e89);
+  padding: 4px 0 4px 14px;
+  min-width: 0;
+}
+
+.research-metrics span,
+.research-metrics small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted, #4b5b70);
+  line-height: 1.65;
+}
+
+.research-metrics strong {
+  display: block;
+  font-size: 23px;
+  font-weight: 650;
+  color: var(--ink, #122033);
+  margin: 4px 0;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.research-two-columns {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+  margin: 20px 0;
+}
+
+.research-two-columns h3,
+.research-details summary {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-secondary, #2b3d52);
+}
+
+.research-two-columns h3 { margin: 0 0 12px; }
+
+.risk-issuer-list > div {
+  display: grid;
+  grid-template-columns: minmax(110px, 1.35fr) minmax(50px, 1fr) 72px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line, #dbe3ee);
+  font-size: 13px;
+}
+
+.risk-issuer-list small,
+.risk-sector-row small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted, #4b5b70);
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+
+.risk-issuer-list strong {
+  font-size: 13px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--ink, #122033);
+  font-variant-numeric: tabular-nums;
+}
+
+.risk-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: #e6edf5;
+  overflow: hidden;
+}
+
+.risk-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent, #1d4e89);
+  border-radius: 3px;
+}
+
+.risk-sector-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line, #dbe3ee);
+  font-size: 13px;
+}
+
+.risk-sector-row strong {
+  font-variant-numeric: tabular-nums;
+  color: var(--ink, #122033);
+}
+
+.risk-sector-coverage {
+  font-size: 12px;
+  color: var(--ink-secondary, #2b3d52);
+  margin: 0 0 8px;
+}
+
+.research-details {
+  border-top: 1px solid var(--line, #dbe3ee);
+  margin-top: 14px;
+  padding-top: 12px;
+}
+
+.research-details > summary {
+  cursor: pointer;
+  line-height: 1.6;
+  padding: 4px 0;
+  color: var(--accent, #1d4e89);
+}
+
+.risk-overlap-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 6px 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line, #dbe3ee);
+}
+
+.risk-overlap-row strong {
+  font-size: 13px;
+  color: var(--ink, #122033);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.risk-overlap-row span,
+.risk-overlap-row small {
+  display: block;
+  color: var(--muted, #4b5b70);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.risk-overlap-row p,
+.risk-overlap-row > small {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--muted, #4b5b70);
+}
+
+.risk-source-row,
+.risk-correlation {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 6px 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line, #dbe3ee);
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.risk-source-row small,
+.risk-correlation small {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: var(--muted, #4b5b70);
+}
+
+.risk-source-row a,
+.earnings-changes a {
+  color: var(--accent, #1d4e89);
+  overflow-wrap: anywhere;
+}
+
+.earnings-changes .table-wrap { margin: 14px 0; }
+
+.earnings-comparison-table th {
+  font-size: 12px;
+  color: var(--muted, #4b5b70);
+}
+
+.earnings-comparison-table td {
+  font-size: 13px;
+  vertical-align: top;
+}
+
+.earnings-comparison-table small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted, #4b5b70);
+  line-height: 1.65;
+  max-width: 260px;
+  margin-top: 4px;
+  white-space: normal;
+}
+
+.earnings-comparison-table strong { font-weight: 600; }
+
+.earnings-drivers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 16px 0 10px;
+}
+
+.earnings-drivers > div {
+  background: var(--surface-subtle, #f7f9fc);
+  border: 1px solid var(--line, #dbe3ee);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.earnings-drivers strong,
+.earnings-drivers span {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-secondary, #2b3d52);
+  line-height: 1.7;
+}
+
+.earnings-drivers span {
+  color: var(--muted, #4b5b70);
+  margin-top: 2px;
+}
+
+.earnings-thesis {
+  background: var(--surface-subtle, #f7f9fc);
+  border-left: 3px solid var(--accent, #1d4e89);
+  padding: 13px 16px;
+  margin: 16px 0;
+  border-radius: 0 7px 7px 0;
+}
+
+.earnings-thesis > span {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted, #4b5b70);
+}
+
+.earnings-thesis > p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--ink, #122033);
+  white-space: pre-wrap;
+  margin: 6px 0;
+}
+
+.earnings-snapshot-changes {
+  font-size: 12px;
+  color: var(--ink-secondary, #2b3d52);
+  line-height: 1.8;
+}
+
+.earnings-changes form > label {
+  margin: 13px 0;
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-secondary, #2b3d52);
+}
+
+.earnings-changes select,
+.earnings-changes textarea {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid var(--line-strong, #c3d0e0);
+  border-radius: 7px;
+  padding: 9px 11px;
+  background: #ffffff;
+  color: var(--ink, #122033);
+  font: inherit;
+  font-size: 13px;
+}
+
+.earnings-changes fieldset {
+  border: 1px solid var(--line, #dbe3ee);
+  border-radius: 8px;
+  margin: 16px 0;
+  padding: 12px;
+}
+
+.earnings-changes legend {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary, #2b3d52);
+  padding: 0 6px;
+}
+
+.review-evidence-option {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 10px 0;
+  font-size: 12px !important;
+  line-height: 1.65;
+  color: var(--ink, #122033);
+}
+
+.review-evidence-option input {
+  width: auto !important;
+  margin-top: 3px;
+}
+
+.review-evidence-option small {
+  display: block;
+  color: var(--muted, #4b5b70);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.earnings-manual-review {
+  border-bottom: 1px solid var(--line, #dbe3ee);
+  padding: 14px 0;
+}
+
+.earnings-manual-review > strong {
+  font-size: 13px;
+  color: var(--ink, #122033);
+}
+
+.earnings-manual-review > small {
+  display: block;
+  font-size: 12px;
+  color: var(--muted, #4b5b70);
+  line-height: 1.75;
+}
+
+.earnings-manual-review > p {
+  font-size: 13px;
+  white-space: pre-wrap;
+  line-height: 1.75;
+  color: var(--ink-secondary, #2b3d52);
+}
+
+@media (max-width: 960px) {
+  .research-two-columns { grid-template-columns: 1fr; gap: 18px; }
+}
+
+@media (max-width: 780px) {
+  .research-metrics { gap: 12px; grid-template-columns: 1fr 1fr; }
+  .research-metrics strong { font-size: 20px; }
+  .research-metrics > div:last-child { grid-column: 1 / -1; }
+  .risk-issuer-list > div { grid-template-columns: minmax(90px, 1.3fr) minmax(30px, 1fr) 68px; gap: 8px; }
+  .earnings-drivers { grid-template-columns: 1fr; }
+  .earnings-comparison-table th,
+  .earnings-comparison-table td { padding: 10px 8px !important; }
+  .earnings-comparison-table small { max-width: 150px; }
+  .risk-overlap-row { grid-template-columns: 1fr; }
+  .risk-overlap-row > strong { grid-column: 1; }
+  .risk-source-row { grid-template-columns: 74px minmax(0, 1fr); }
+}

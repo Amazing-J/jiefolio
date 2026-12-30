@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>只读授权 · JieFolio</title>
+  <link rel="icon" href="data:,">
+  <noscript><meta http-equiv="refresh" content="0;url=/snaptrade-oauth-callback"></noscript>
+</head>
+<body>
+  <main style="margin:12vh auto;max-width:30rem;padding:1rem;font:1rem/1.6 system-ui">
+    <h1>SnapTrade Personal</h1>
+    <p role="status">若未出现授权结果，请确认浏览器可运行本站脚本后重试。</p>
+    <a href="/#connections" rel="noreferrer">返回账户连接</a>
+  </main>
+  <script>(() => {
+  const clean = '/snaptrade-oauth-callback';
+  const url = location.href;
+  try {
+    history.replaceState(null, '', clean);
+    if (location.search || location.hash) throw Error();
+  } catch {
+    location.replace(clean);
+    return;
+  }
+  if (url === location.href) return;
+  import('/snaptrade-oauth-callback.js').then(module => module.finish(url)).catch(() => {});
+})();</script>
+</body>
+</html>

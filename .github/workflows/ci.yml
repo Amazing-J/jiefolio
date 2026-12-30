@@ -1,0 +1,34 @@
+name: Offline checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check full Git history before running project code
+        run: python3 -I -B scripts/check_oss_hygiene.py HEAD
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - run: python3 -m pip install -r requirements-core.txt
+      - name: Syntax
+        run: |
+          git ls-files -z '*.py' | xargs -0 python3 -m py_compile
+          for script in static/*.js; do node --check "$script"; done
+      - run: python3 -B selfcheck.py --offline
+      - run: python3 -B scripts/offline_tests.py
+      - run: python3 -m pip install playwright
+      - run: python3 -m playwright install --with-deps chromium
+      - run: python3 -B scripts/browser_smoke.py
+      - run: docker compose config --quiet
+      - run: docker build -t jiefolio:ci .
